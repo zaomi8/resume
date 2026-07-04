@@ -13,7 +13,7 @@ const projects = [
     tags: ["Unity", "游戏开发", "2D"],
     status: "Completed",
     image: "/projects/modeling-sword.png",
-    video: "/projects/2d-pixel-game.mp4",
+    video: "",
     gallery: [],
     demoUrl: "",
     githubUrl: "",
