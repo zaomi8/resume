@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Scene Scroll Portfolio</title>
+  <link rel="stylesheet" href="./styles.css?v=modal-position-fix" />
+</head>
+<body>
+  <div id="introOverlay" class="intro-overlay" aria-label="进入网站">
+    <video class="intro-bg-video" src="./assets/scene1.mp4?v=video-20260605-2" muted playsinline autoplay loop preload="auto"></video>
+    <div class="intro-atmosphere" aria-hidden="true"></div>
+    <button id="introEnterBtn" class="intro-enter-btn" type="button" aria-label="进入网站">
+      <span class="intro-enter-cn">进入网站</span>
+      <span class="intro-enter-en">ENTER SITE</span>
+    </button>
+    <audio id="introAudio" preload="auto"></audio>
+  </div>
+  <main class="site-shell" aria-label="场景滚动式个人网站">
+    <div class="video-stage" aria-hidden="true">
+      <video id="scene1Video" class="bg-video is-visible" src="./assets/scene1.mp4?v=video-20260605-2" muted playsinline autoplay loop preload="auto"></video>
+      <video id="transitionVideo" class="bg-video" src="./assets/transition_1_2.mp4?v=video-20260605-2" muted playsinline preload="auto"></video>
+      <video id="scene2Video" class="bg-video" src="./assets/scene2.mp4?v=video-20260605-2" muted playsinline preload="auto"></video>
+      <video id="scene2IdleVideo" class="bg-video" src="./assets/scene2_idle_loop.mp4?v=video-20260605-2" muted playsinline loop preload="auto"></video>
+      <video id="scene3Video" class="bg-video" muted playsinline preload="auto">
+        <source src="assets/scene3.mp4" type="video/mp4">
+      </video>
+      <video id="scene3LoopVideo" class="bg-video" muted playsinline loop preload="auto">
+        <source src="public/videos/scene3-loop-after.mp4" type="video/mp4">
+      </video>
+      <div class="cinema-vignette"></div>
+      <div class="grain"></div>
+    </div>
+
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="回到首页">
+        <span class="brand-mark"></span>
+        <span>RUAN / STUDIO</span>
+      </a>
+      <nav>
+        <button class="nav-dot is-active" data-go="scene1" aria-label="首页"></button>
+        <button class="nav-dot" data-go="scene2" aria-label="作品页"></button>
+        <button class="nav-dot" data-go="scene3" aria-label="经历页"></button>
+        <button class="nav-dot" data-go="scene4" aria-label="联系页"></button>
+      </nav>
+    </header>
+
+    <div class="mobile-scene-controls" aria-label="Mobile scene navigation">
+      <button class="mobile-scene-btn" type="button" data-mobile-prev aria-label="Previous scene">Prev</button>
+      <button class="mobile-scene-btn" type="button" data-mobile-next aria-label="Next scene">Next</button>
+    </div>
+
+    <div id="contentTrack" class="content-track" style="width: 400vw;">
+      <section class="page page-home" aria-labelledby="home-title">
+        <div class="hero-copy">
+          <h1 id="home-title">
+            <span class="home-title-line">欢迎来到，</span>
+            <span class="home-title-line home-title-line-offset"> 张萌 的主页.</span>
+          </h1>
+          <div class="hero-actions">
+            <button id="enterBtn" class="primary-btn">向下滚动进入</button>
+            <span class="hint">Scroll Down</span>
+          </div>
+        </div>
+
+        <aside class="profile-card glass-panel">
+          <span class="small-label">Profile</span>
+          <h3>数媒技术251张萌</h3>
+          <p>在校兼顾多岗位，拥有项目管理、前端交互、3D 视觉、视频策划复合能力；带队社团实训拿下团队总分第一，获评实训优秀结业成员。擅长多任务统筹、跨角色沟通，课余自主拓展技术栈，持续落地实战项目。</p>
+          <p>在代码与想象之间，训练未来的轮廓。</p>
+          <dl>
+            <div><dt>Location</dt><dd>广东</dd></div>
+            <div><dt>Focus</dt><dd>Web · AI · Visual</dd></div>
+          </dl>
+        </aside>
+      </section>
+
+      <section class="page page-work" aria-labelledby="work-title">
+        <div class="section-title">
+          <!-- <span class="num">06</span> -->
+          <h2 id="work-title">原创落地视觉作品集</h2>
+          <span class="en">Original Works Gallery</span>
+        </div>
+
+        <div class="works-showcase">
+            <div class="work-tabs">
+                <button class="work-tab active" data-tab="game" onclick="switchWorkTab('game')">
+                    <span class="tab-icon">🎮</span>
+                    <span>Unity 2D</span>
+                </button>
+                <button class="work-tab" data-tab="ip" onclick="switchWorkTab('ip')">
+                    <span class="tab-icon">🎨</span>
+                    <span>IP 设计</span>
+                </button>
+                <button class="work-tab" data-tab="gallery" onclick="switchWorkTab('gallery')">
+                    <span class="tab-icon">📺</span>
+                    <span>视频号封面</span>
+                </button>
+                <button class="work-tab" data-tab="orbit" onclick="switchWorkTab('orbit')">
+                    <span class="tab-icon">🌀</span>
+                    <span>3D 建模</span>
+                </button>
+                <button class="work-tab" data-tab="cube" onclick="switchWorkTab('cube')">
+                    <span class="tab-icon">💎</span>
+                    <span>AI 外贸实训</span>
+                </button>
+            </div>
+
+            <div class="work-content">
+                <!-- 作品1：游戏机卡带 -->
+                <div class="work-card active" data-tab-id="game">
+                    <div class="work-card-game">
+                        <div class="game-card-wrapper">
+                            <div class="game-cartridge-container">
+                                <div class="cartridge-glow-ring"></div>
+                                <div class="cartridge-pulse"></div>
+                                <div class="game-cartridge" onclick="openModal('game-modal')">
+                                    <div class="click-badge">
+                                        <span class="badge-icon">▶</span>
+                                        <span class="badge-text">点击演示</span>
+                                    </div>
+                                    <div class="label">
+                                        <div class="icon">🎮</div>
+                                        <div class="title">UNITY 2D</div>
+                                    </div>
+                                    <div class="notch"></div>
+                                    <div class="pins">
+                                        <span></span><span></span><span></span><span></span><span></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="game-info">
+                                <h3>Unity 自研 2D 独立小游戏</h3>
+                                <p>课余自主学习游戏开发相关教程，从零独立完成一款 2D 休闲小游戏。完整负责场景搭建、角色逻辑编写、粒子特效制作、UI 血条交互、重生点系统开发，具备完整可运行成品。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 作品2：全息档案 -->
+                <div class="work-card" data-tab-id="ip">
+                    <div class="work-card-ip">
+                        <div class="ip-preview">
+                            <div class="ip-text">
+                                <h3>团队原创 IP 形象设计</h3>
+                                <p>以项目组长身份牵头打造原创数字 IP 形象，统筹组员完成 IP 人设设定、三视图绘制、衍生视觉物料制作。负责 IP 整体视觉风格把控、对外成果汇报</p>
+                            </div>
+                            <div class="ip-avatar-container">
+                                <div class="avatar-glow-ring"></div>
+                                <div class="avatar-pulse"></div>
+                                <div class="ip-avatar" onclick="openModal('ip-modal')">
+                                    <div class="click-badge purple">
+                                        <span class="badge-icon">▶</span>
+                                        <span class="badge-text">解锁档案</span>
+                                    </div>
+                                    <div class="avatar-icon">🎨</div>
+                                    <div class="ip-name">IP 形象预览</div>
+                                    <div class="lock-overlay">
+                                        <div class="lock-icon">🔒</div>
+                                        <div class="lock-text">点击解锁档案</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 作品3：视频号封面 -->
+                <div class="work-card" data-tab-id="gallery">
+                    <div class="work-card-gallery">
+                        <div class="gallery-header">
+                            <h3>社团视频号封面</h3>
+                            <p>独立完成 AI 数字人协会对外接待视频号封面设计，方案通过社团负责人审核定稿，用于社团访客接待线下物料等使用。</p>
+                        </div>
+                        <div class="cover-grid">
+                            <div class="cover-item" onclick="openImageModal(0)">
+                                <div class="cover-img-wrapper">
+                                    <img src="./projects/video-covers/original.png" alt="原版封面">
+                                </div>
+                                <div class="cover-title">原版封面</div>
+                                <div class="cover-desc">初版设计方案</div>
+                            </div>
+                            <div class="cover-item" onclick="openImageModal(1)">
+                                <div class="cover-img-wrapper">
+                                    <img src="./projects/video-covers/overview.png" alt="视频号总览">
+                                </div>
+                                <div class="cover-title">视频号总览</div>
+                                <div class="cover-desc">正式通过审核</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 作品4：3D建模作品轨道展示 -->
+                <div class="work-card" data-tab-id="orbit">
+                    <div class="work-card-orbit">
+                        <div class="orbit-header">
+                            <h3>3D 建模作品</h3>
+                            <p>运用 3DMax 软件独立完成多款建模作品，涵盖游戏道具、建筑场景等，展现扎实的三维建模能力与艺术审美。</p>
+                        </div>
+                        <div class="orbit-container">
+                            <div class="orbit-ring"></div>
+                            <div class="orbit-ring"></div>
+                            <div class="orbit-ring"></div>
+                            <div class="orbit-wrapper" id="orbitWrapper">
+                                <div class="orbit-item">
+                                    <div class="orbit-card" onclick="openOrbitImage('./projects/modeling/ancient-sword.png', '古剑', '游戏道具建模')">
+                                        <div class="orbit-img-wrapper">
+                                            <img src="./projects/modeling/ancient-sword.png" alt="古剑">
+                                        </div>
+                                        <div class="orbit-title">古剑</div>
+                                        <div class="orbit-desc">游戏道具建模</div>
+                                    </div>
+                                </div>
+                                <div class="orbit-item">
+                                    <div class="orbit-card" onclick="openOrbitImage('./projects/modeling/city-wall.png', '城墙城楼', '建筑场景建模')">
+                                        <div class="orbit-img-wrapper">
+                                            <img src="./projects/modeling/city-wall.png" alt="城墙城楼">
+                                        </div>
+                                        <div class="orbit-title">城墙城楼</div>
+                                        <div class="orbit-desc">建筑场景建模</div>
+                                    </div>
+                                </div>
+                                <div class="orbit-item">
+                                    <div class="orbit-card" onclick="openOrbitImage('./projects/modeling/minion.png', '小黄人', '角色模型')">
+                                        <div class="orbit-img-wrapper">
+                                            <img src="./projects/modeling/minion.png" alt="小黄人">
+                                        </div>
+                                        <div class="orbit-title">小黄人</div>
+                                        <div class="orbit-desc">角色模型</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="orbit-hint">单击空白处暂停 · 双击继续 · 点击卡片查看大图</p>
+                    </div>
+                </div>
+                
+                <!-- 作品5：AI外贸实训3D立方体 -->
+                <div class="work-card" data-tab-id="cube">
+                    <div class="work-card-cube">
+                        <h2 class="cube-title">AI数字人外贸短视频实训</h2>
+                        <p class="cube-subtitle">FOREIGN TRADE SHORT VIDEO TRAINING</p>
+                        
+                        <div class="glass-cube-container" id="glassCubeContainer">
+                            <div class="glass-cube" id="glassCube">
+                                <div class="glass-face glass-front">
+                                    <div class="face-label">🎬 视频精彩片段展示</div>
+                                    <div class="video-wrapper">
+                                        <video controls playsinline autoplay loop muted class="cube-video">
+                                            <source src="./projects/training/video.mp4" type="video/mp4">
+                                            你的浏览器不支持视频播放
+                                        </video>
+                                    </div>
+                                </div>
+                                
+                                <div class="glass-face glass-right">
+                                    <div class="face-label">📝 脚本五段式精彩部分</div>
+                                    <div class="script-editor">
+                                        <div class="script-scroll">
+                                            <div class="script-section">
+                                                <span class="script-tag hook">HOOK</span>
+                                                <p>"Ever wish you had a magic assistant for foreign trade?"</p>
+                                                <p>你有没有想过，外贸工作有个魔法助理会怎么样？</p>
+                                            </div>
+                                            <div class="script-section">
+                                                <span class="script-tag intro">INTRO</span>
+                                                <p>"Meet AI helper.It answers emails, translates messages, and organizes orders like magic."</p>
+                                                <p>来看看AI助手！它像魔法一样帮你回复邮件、翻译信息、整理订单。</p>
+                                            </div>
+                                            <div class="script-section">
+                                                <span class="script-tag advantage">ADVANTAGE</span>
+                                                <p>"When customers speak different languages, my AI translates instantly."</p>
+                                                <p>客户说着各国语言，AI 秒速实时翻译</p>
+                                            </div>
+                                            <div class="script-section">
+                                                <span class="script-tag trust">TRUST</span>
+                                                <p>"Even when everyone is asleep, the AI assistant continues to work."</p>
+                                                <p>即便所有人都已休息，AI 照常打工</p>
+                                            </div>
+                                            <div class="script-section">
+                                                <span class="script-tag cta">CTA</span>
+                                                <p>"AI won't replace you—but those who use it might replace those who don't. Start your magic today."</p>
+                                                <p>AI不会取代你，但会让懂AI的人取代不会的人。今天，就开始你的魔法吧！</p>
+                                            </div>
+                                            <div class="script-section">
+                                                <span class="script-tag hook">HOOK</span>
+                                                <p>"Ever wish you had a magic assistant for foreign trade?"</p>
+                                                <p>你有没有想过，外贸工作有个魔法助理会怎么样？</p>
+                                            </div>
+                                            <div class="script-section">
+                                                <span class="script-tag intro">INTRO</span>
+                                                <p>"Meet AI helper.It answers emails, translates messages, and organizes orders like magic."</p>
+                                                <p>来看看AI助手！它像魔法一样帮你回复邮件、翻译信息、整理订单。</p>
+                                            </div>
+                                            <div class="script-section">
+                                                <span class="script-tag advantage">ADVANTAGE</span>
+                                                <p>"When customers speak different languages, my AI translates instantly."</p>
+                                                <p>客户说着各国语言，AI 秒速实时翻译</p>
+                                            </div>
+                                            <div class="script-section">
+                                                <span class="script-tag trust">TRUST</span>
+                                                <p>"Even when everyone is asleep, the AI assistant continues to work."</p>
+                                                <p>即便所有人都已休息，AI 照常打工</p>
+                                            </div>
+                                            <div class="script-section">
+                                                <span class="script-tag cta">CTA</span>
+                                                <p>"AI won't replace you—but those who use it might replace those who don't. Start your magic today."</p>
+                                                <p>AI不会取代你，但会让懂AI的人取代不会的人。今天，就开始你的魔法吧！</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="glass-face glass-left">
+                                    <div class="face-label">🎨 制作花絮</div>
+                                    <div class="video-wrapper">
+                                        <video controls playsinline webkit-playsinline autoplay loop muted class="cube-video">
+                                            <source src="./projects/training/behind-scenes.mp4" type="video/mp4">
+                                            浏览器不支持该视频播放
+                                        </video>
+                                    </div>
+                                </div>
+                                
+                                <div class="glass-face glass-back">
+                                    <div class="face-label">🛠️ 技术工具</div>
+                                    <div class="tools">
+                                        <div class="tools-scroll">
+                                            <div class="tool-item">
+                                                <span class="tool-icon">🤖</span>
+                                                <span class="tool-name">课灵平台</span>
+                                                <span class="tool-desc">数字人制作</span>
+                                            </div>
+                                            <div class="tool-item">
+                                                <span class="tool-icon">🎬</span>
+                                                <span class="tool-name">剪映</span>
+                                                <span class="tool-desc">视频剪辑</span>
+                                            </div>
+                                            <div class="tool-item">
+                                                <span class="tool-icon">🎬</span>
+                                                <span class="tool-name">即梦</span>
+                                                <span class="tool-desc">视频生成</span>
+                                            </div>
+                                            <div class="tool-item">
+                                                <span class="tool-icon">⏱️</span>
+                                                <span class="tool-name">视频时长</span>
+                                                <span class="tool-desc">130秒</span>
+                                            </div>
+                                            <div class="tool-item">
+                                                <span class="tool-icon">🤖</span>
+                                                <span class="tool-name">Trae</span>
+                                                <span class="tool-desc">交互PPT辅助AI</span>
+                                            </div>
+                                            <div class="tool-item">
+                                                <span class="tool-icon">🤖</span>
+                                                <span class="tool-name">课灵平台</span>
+                                                <span class="tool-desc">数字人制作</span>
+                                            </div>
+                                            <div class="tool-item">
+                                                <span class="tool-icon">🎬</span>
+                                                <span class="tool-name">剪映</span>
+                                                <span class="tool-desc">视频剪辑</span>
+                                            </div>
+                                            <div class="tool-item">
+                                                <span class="tool-icon">🎬</span>
+                                                <span class="tool-name">即梦</span>
+                                                <span class="tool-desc">视频生成</span>
+                                            </div>
+                                            <div class="tool-item">
+                                                <span class="tool-icon">⏱️</span>
+                                                <span class="tool-name">视频时长</span>
+                                                <span class="tool-desc">130秒</span>
+                                            </div>
+                                            <div class="tool-item">
+                                                <span class="tool-icon">🤖</span>
+                                                <span class="tool-name">Trae</span>
+                                                <span class="tool-desc">交互PPT辅助AI</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="glass-face glass-top">
+                                    <div class="face-label">👥 团队分工</div>
+                                    <div class="team">
+                                        <div class="team-member">
+                                            <div class="member-avatar">👨‍💻</div>
+                                            <span class="member-name">张萌</span>
+                                            <span class="member-role">脚本策划、交互PPT设计</span>
+                                        </div>
+                                        <div class="team-member">
+                                            <div class="member-avatar">🎨</div>
+                                            <span class="member-name">王健</span>
+                                            <span class="member-role">视频生成、制作</span>
+                                        </div>
+                                        <div class="team-member">
+                                            <div class="member-avatar">📢</div>
+                                            <span class="member-name">缪诗云</span>
+                                            <span class="member-role">内容收集、整合</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="glass-face glass-bottom">
+                                    <div class="face-label">📚 实训收获</div>
+                                    <div class="reflection">
+                                        <div class="reflection-item">
+                                            <span class="reflection-icon">📈</span>
+                                            <span class="reflection-text">掌握AI数字人制作流程</span>
+                                        </div>
+                                        <div class="reflection-item">
+                                            <span class="reflection-icon">💡</span>
+                                            <span class="reflection-text">提升外贸视频营销思维</span>
+                                        </div>
+                                        <div class="reflection-item">
+                                            <span class="reflection-icon">🔧</span>
+                                            <span class="reflection-text">解决视频渲染技术问题</span>
+                                        </div>
+                                        <div class="reflection-item">
+                                            <span class="reflection-icon">🤝</span>
+                                            <span class="reflection-text">强化团队协作能力</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <p class="cube-hint">拖拽旋转视角 · 长按锁定 · 双击解锁</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+      </section>
+
+      <!-- Page 3: Experience -->
+      <section class="page page-experience" aria-labelledby="experience-title">
+        <div class="section-title">
+          <!-- <span class="num">03</span> -->
+          <h2 id="experience-title">多维度在校履职经历</h2>
+          <span class="en">Campus Work Experience</span>
+        </div>
+
+        <div class="experience-section">
+            <div class="timeline-container">
+                <div class="timeline-line"></div>
+                
+                <div class="timeline-left-column">
+                    <div class="timeline-item left-item">
+                        <div class="exp-card-wrapper">
+                            <div class="exp-card">
+                                <div class="card-top-glow"></div>
+                                <div class="exp-card-header">
+                                    <div class="exp-icon-box">
+                                        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                                    </div>
+                                    <div class="exp-title-group">
+                                        <div class="exp-title">校一站式大学生服务中心干事</div>
+                                        <div class="exp-subtitle">行政事务 · 师生服务窗口</div>
+                                    </div>
+                                    <div class="exp-number">01</div>
+                                </div>
+                                <div class="exp-summary">
+                                    师生线下服务窗口行政干事，统筹后勤报修、户籍证明等行政事务全流程闭环跟进。
+                                </div>
+                                <div class="exp-detail-panel" id="exp-panel-0">
+                                    <div class="exp-detail-inner">
+                                        <div class="exp-detail-item">
+                                            <div class="exp-detail-check">
+                                                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                            </div>
+                                            <div class="exp-detail-text">对接师生诉求，耐心完成问题记录、进度反馈、结果回访全流程；</div>
+                                        </div>
+                                        <div class="exp-detail-item">
+                                            <div class="exp-detail-check">
+                                                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                            </div>
+                                            <div class="exp-detail-text">负责在校户籍证明、在校各类纸质材料办理、核验、归档工作，规范处理线下行政事务；</div>
+                                        </div>
+                                        <div class="exp-detail-item">
+                                            <div class="exp-detail-check">
+                                                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                            </div>
+                                            <div class="exp-detail-text">长期高频对接不同需求师生，打磨细致耐心的沟通能力，养成严谨闭环的工作思维，擅长多诉求同步处理。</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="exp-expand-btn" onclick="toggleExpDetail(this, 0)">
+                                    <span>展开详情</span>
+                                    <span class="btn-arrow">▼</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="timeline-node"></div>
+                    </div>
+
+                    <div class="timeline-item left-item">
+                        <div class="exp-card-wrapper">
+                            <div class="exp-card">
+                                <div class="card-top-glow"></div>
+                                <div class="exp-card-header">
+                                    <div class="exp-icon-box">
+                                        <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                    </div>
+                                    <div class="exp-title-group">
+                                        <div class="exp-title">校素质拓展中心核心成员</div>
+                                        <div class="exp-subtitle">活动审核 · 综测材料统筹</div>
+                                    </div>
+                                    <div class="exp-number">03</div>
+                                </div>
+                                <div class="exp-summary">
+                                    校园活动及综测加分材料审核专项干事，统筹千余份活动材料收集与审核。
+                                </div>
+                                <div class="exp-detail-panel" id="exp-panel-2">
+                                    <div class="exp-detail-inner">
+                                        <div class="exp-detail-item">
+                                            <div class="exp-detail-check">
+                                                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                            </div>
+                                            <div class="exp-detail-text">统筹全校学生综合素质拓展活动申报、材料收集、资格初审、加分核算全流程工作；</div>
+                                        </div>
+                                        <div class="exp-detail-item">
+                                            <div class="exp-detail-check">
+                                                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                            </div>
+                                            <div class="exp-detail-text">批量整理、分类、归档千余份活动电子证明材料；</div>
+                                        </div>
+                                        <div class="exp-detail-item">
+                                            <div class="exp-detail-check">
+                                                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                            </div>
+                                            <div class="exp-detail-text">熟练运用 Excel 办公完成数据统计、表格制作，工作严谨合规。</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="exp-expand-btn" onclick="toggleExpDetail(this, 2)">
+                                    <span>展开详情</span>
+                                    <span class="btn-arrow">▼</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="timeline-node"></div>
+                    </div>
+                </div>
+
+                <div class="timeline-right-column">
+                    <div class="timeline-item right-item">
+                        <div class="timeline-node"></div>
+                        <div class="exp-card-wrapper">
+                            <div class="exp-card large-card">
+                                <div class="card-top-glow"></div>
+                                <div class="exp-card-header">
+                                    <div class="exp-icon-box">
+                                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                    </div>
+                                    <div class="exp-title-group">
+                                        <div class="exp-title">AI 数字人协会 · 实训小组长</div>
+                                        <div class="exp-subtitle">团队管理 · 项目统筹 · 视觉设计</div>
+                                    </div>
+                                    <div class="exp-number">02</div>
+                                </div>
+                                <div class="exp-summary">
+                                    社团推广组成员、实训小组组长，带队完成产出，具备团队管理与视觉设计双重能力。
+                                </div>
+                                <div class="exp-honor-tags">
+                                    <span class="exp-honor-tag">🏆 实训团队第一名</span>
+                                    <span class="exp-honor-tag">⭐ 优秀结业成员</span>
+                                </div>
+                                <div class="exp-detail-panel" id="exp-panel-1">
+                                    <div class="exp-detail-inner">
+                                        <div class="exp-detail-item">
+                                            <div class="exp-detail-check">
+                                                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                            </div>
+                                            <div class="exp-detail-text"><strong>团队统筹管理：</strong>合理拆分小组脚本制作、视频剪辑、PPT完成，把控项目开发全周期进度，及时协调解决技术卡点与团队沟通问题；</div>
+                                        </div>
+                                        <div class="exp-detail-item">
+                                            <div class="exp-detail-check">
+                                                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                            </div>
+                                            <div class="exp-detail-text"><strong>可视化成果制作：</strong>自主借助 AI 工具搭建 HTML 基础代码框架，独立完成页面视觉美化、毛玻璃交互动效、移动端适配优化，制作项目交互式答辩展示网页；中英双语视频脚本制作。</div>
+                                        </div>
+                                        <div class="exp-detail-item">
+                                            <div class="exp-detail-check">
+                                                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                            </div>
+                                            <div class="exp-detail-text"><strong>社团视觉落地：</strong>独立设计社团专属接待宣传封面，设计方案通过社团审核，正式投入社团日常接待对外使用；</div>
+                                        </div>
+                                        <div class="exp-detail-item">
+                                            <div class="exp-detail-check">
+                                                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                            </div>
+                                            <div class="exp-detail-text"><strong>实训标杆成果：</strong>带队参与 AI 数字人综合实训，统筹全组完成整套项目产出，最终拿下实训团队第一名，个人获评「实训优秀结业成员」。</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="exp-expand-btn" onclick="toggleExpDetail(this, 1)">
+                                    <span>展开详情</span>
+                                    <span class="btn-arrow">▼</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+      </section>
+
+      <!-- Page 4: Contact -->
+      <section class="page page-contact" aria-labelledby="contact-title">
+        <div class="contact-scene-bg" aria-hidden="true"></div>
+        <div class="contact-layout">
+          <section class="contact-intro contact-reveal" style="--reveal-delay: 0ms;">
+            <p class="eyebrow">Scene 04 / Contact</p>
+            <h1 id="contact-title">
+              <span class="contact-title-line">Contact</span>
+              <span class="contact-title-line">/联系我</span>
+            </h1>
+            <p class="contact-lead">如果你对我的项目、作品或合作感兴趣，可以通过以下方式联系我。</p>
+
+            <div class="contact-card-grid">
+              <article class="contact-info-card contact-info-card-email glass-panel contact-reveal" style="--reveal-delay: 120ms;">
+                <span class="small-label">Email</span>
+                <strong>zaomiworkaccount@163.com</strong>
+                <p>Project / Collaboration</p>
+              </article>
+              <article class="contact-info-card glass-panel contact-reveal" style="--reveal-delay: 200ms;">
+                <span class="small-label">WeChat</span>
+                <strong>Zkomorebi8</strong>
+                <p>微信</p>
+              </article>
+              <article class="contact-info-card glass-panel contact-reveal" style="--reveal-delay: 280ms;">
+                <span class="small-label">Phone</span>
+                <strong>18029080683</strong>
+                <p>Phone</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="contact-side">
+            <form id="feedbackForm" class="feedback-panel glass-panel contact-reveal" style="--reveal-delay: 560ms;" onsubmit="handleEmailSubmit(event)">
+              <div class="panel-heading">
+                <span class="small-label">Feedback</span>
+                <h2>用户反馈</h2>
+              </div>
+              <label>
+                <span>Name / 姓名</span>
+                <input type="text" name="name" autocomplete="name" required />
+              </label>
+              <label>
+                <span>Email / 邮箱</span>
+                <input type="email" name="email" autocomplete="email" required />
+              </label>
+              <label>
+                <span>Message / 留言内容</span>
+                <textarea name="message" rows="4" required></textarea>
+              </label>
+              <button type="submit" class="feedback-submit">Submit / 提交</button>
+              <p id="feedbackToast" class="feedback-toast" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+        </div>
+      </section>
+    </div>
+
+    <div class="progress-ui" aria-hidden="true">
+      <span id="stateText">Scene 01 · Idle Loop</span>
+      <span class="progress-line"><i id="progressBar"></i></span>
+    </div>
+  </main>
+
+  <!-- 弹窗：游戏全息演示 -->
+  <div class="modal-overlay" id="game-modal">
+      <div class="modal-bg-decoration">
+          <div class="modal-stars">
+              <div class="modal-star"></div><div class="modal-star"></div><div class="modal-star"></div><div class="modal-star"></div><div class="modal-star"></div><div class="modal-star"></div><div class="modal-star"></div><div class="modal-star"></div><div class="modal-star"></div><div class="modal-star"></div><div class="modal-star"></div><div class="modal-star"></div><div class="modal-star"></div><div class="modal-star"></div><div class="modal-star"></div><div class="modal-star"></div><div class="modal-star"></div><div class="modal-star"></div><div class="modal-star"></div><div class="modal-star"></div>
+          </div>
+          <div class="modal-nebula nebula-1"></div>
+          <div class="modal-nebula nebula-2"></div>
+          <div class="modal-nebula nebula-3"></div>
+          <div class="modal-meteor"></div><div class="modal-meteor"></div><div class="modal-meteor"></div><div class="modal-meteor"></div><div class="modal-meteor"></div>
+          <div class="modal-stardust">
+              <div class="modal-dust"></div><div class="modal-dust"></div><div class="modal-dust"></div><div class="modal-dust"></div><div class="modal-dust"></div><div class="modal-dust"></div><div class="modal-dust"></div><div class="modal-dust"></div><div class="modal-dust"></div><div class="modal-dust"></div><div class="modal-dust"></div><div class="modal-dust"></div><div class="modal-dust"></div><div class="modal-dust"></div><div class="modal-dust"></div><div class="modal-dust"></div><div class="modal-dust"></div><div class="modal-dust"></div><div class="modal-dust"></div><div class="modal-dust"></div>
+          </div>
+          <div class="modal-pulse-ring"></div><div class="modal-pulse-ring"></div><div class="modal-pulse-ring"></div>
+      </div>
+      <div class="modal-content">
+          <button class="modal-close" onclick="closeModal('game-modal')">&times;</button>
+          <div class="hologram-screen">
+              <div class="game-video-placeholder">
+                  <img src="./projects/modeling-sword.png" alt="Game Preview">
+                  <div class="video-notice">视频演示（2d-pixel-game.mp4）</div>
+              </div>
+              <div class="hologram-desc">
+                  <h4>Unity 2D 独立游戏开发</h4>
+                  <p>独立完成 Unity2D 游戏开发，场景 / 逻辑 / 特效全流程自研。从零搭建完整游戏框架，实现角色移动、跳跃、攻击等核心玩法，配置粒子特效系统与 UI 血条交互，开发重生点与关卡切换逻辑。</p>
+                  <div class="tags">
+                      <span class="tag">场景搭建</span>
+                      <span class="tag">角色逻辑</span>
+                      <span class="tag">粒子特效</span>
+                      <span class="tag">UI 交互</span>
+                      <span class="tag">重生系统</span>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+
+  <!-- 弹窗：全息档案 -->
+  <div class="modal-overlay" id="ip-modal">
+      <div class="modal-bg-decoration">
+          <div class="modal-stars">
+              <div class="modal-star"></div><div class="modal-star"></div><div class="modal-star"></div><div class="modal-star"></div><div class="modal-star"></div><div class="modal-star"></div><div class="modal-star"></div><div class="modal-star"></div><div class="modal-star"></div><div class="modal-star"></div><div class="modal-star"></div><div class="modal-star"></div><div class="modal-star"></div><div class="modal-star"></div><div class="modal-star"></div><div class="modal-star"></div><div class="modal-star"></div><div class="modal-star"></div><div class="modal-star"></div><div class="modal-star"></div><div class="modal-star"></div>
+          </div>
+          <div class="modal-nebula nebula-1"></div>
+          <div class="modal-nebula nebula-2"></div>
+          <div class="modal-nebula nebula-3"></div>
+          <div class="modal-meteor"></div><div class="modal-meteor"></div><div class="modal-meteor"></div><div class="modal-meteor"></div><div class="modal-meteor"></div>
+          <div class="modal-stardust">
+              <div class="modal-dust"></div><div class="modal-dust"></div><div class="modal-dust"></div><div class="modal-dust"></div><div class="modal-dust"></div><div class="modal-dust"></div><div class="modal-dust"></div><div class="modal-dust"></div><div class="modal-dust"></div><div class="modal-dust"></div><div class="modal-dust"></div><div class="modal-dust"></div><div class="modal-dust"></div><div class="modal-dust"></div><div class="modal-dust"></div><div class="modal-dust"></div><div class="modal-dust"></div><div class="modal-dust"></div><div class="modal-dust"></div><div class="modal-dust"></div>
+          </div>
+          <div class="modal-pulse-ring"></div><div class="modal-pulse-ring"></div><div class="modal-pulse-ring"></div>
+      </div>
+      <div class="modal-content">
+          <button class="modal-close" onclick="closeModal('ip-modal')">&times;</button>
+          <div class="hologram-archive" id="hologramArchive">
+              <div class="archive-glow"></div>
+              <div class="archive-header" style="justify-content: center;">
+                  <h4 style="color: #8b5cf6; font-size: 22px; letter-spacing: 2px; margin: 0;">IP 全息档案系统</h4>
+              </div>
+              <div class="archive-concept" style="background: linear-gradient(135deg, rgba(139,92,246,0.15), rgba(79,195,247,0.15)); border: 1px solid rgba(139,92,246,0.4); border-radius: 16px; padding: 24px; margin-bottom: 30px; position: relative; overflow: hidden;">
+                  <div style="position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(139,92,246,0.8), rgba(79,195,247,0.8), transparent);"></div>
+                  <h5 style="color: #c4b5fd; font-size: 16px; margin: 0 0 16px 0; display: flex; align-items: center; gap: 8px;">
+                      <span style="font-size: 20px;">💡</span> 创作理念
+                  </h5>
+                  <p style="color: #e2e8f0; font-size: 15px; line-height: 2; margin: 0; text-align: justify;">
+                      以广州"五羊"文化为核心，结合海上丝绸之路历史，打造五只性格鲜明的IP形象。将海丝之路的<span style="color: #22d3ee; font-weight: 700;">领航、商贸、文化、守护、希望</span>五元素赋予每只羊，通过结伴航行的故事，旨在打造大湾区文化使者IP，让千年海丝文化焕发新生，再现广州作为千年商都、海丝重要起点的历史脉络。用年轻化、亲和力的形象传承岭南文化与海洋文明，让传统文化可感可触，实现历史底蕴与现代审美融合，传递<span style="color: #a78bfa; font-weight: 700;">开放、共赢、勇敢前行</span>的海丝精神。
+                  </p>
+              </div>
+              <div class="archive-content">
+                  <div class="archive-item">
+                      <h4><span>👤</span> IP 人设设定与三视图</h4>
+                      <img src="./projects/portfolio/ip-views.jpg" alt="IP三视图及介绍" class="archive-image">
+                      <p>统筹设定 IP 角色性格、背景故事、视觉特征，完成正面、侧面、背面三视图绘制，确立整体世界观框架。</p>
+                  </div>
+                  <div class="archive-item">
+                      <h4><span>🎨</span> 衍生周边设计</h4>
+                      <img src="./projects/portfolio/merchandise.jpg" alt="IP周边设计" class="archive-image">
+                      <p>制作周边衍生物料，适配多场景使用需求，拓展 IP 商业价值。</p>
+                  </div>
+                  <div class="archive-item">
+                      <h4><span>😄</span> 表情包设计</h4>
+                      <img src="./projects/portfolio/emoji.jpg" alt="IP表情包设计" class="archive-image">
+                      <p>设计系列表情包，增强 IP 互动性与传播力，适合社交媒体使用。</p>
+                  </div>
+                  <div class="archive-item">
+                      <h4><span>🏆</span> 宣传海报展示</h4>
+                      <img src="./projects/portfolio/poster.jpg" alt="IP宣传海报" class="archive-image">
+                      <p>整套 IP 方案通过社团审核，制作宣传海报投入社团宣传与线上展示使用。</p>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+
+  <!-- 图片查看弹窗 -->
+  <div class="modal-overlay" id="image-modal">
+      <div class="modal-content image-modal-content">
+          <button class="modal-close" onclick="closeImageModal()">&times;</button>
+          <img id="modal-image" src="" alt="图片">
+          <div id="modal-image-title" class="image-modal-title"></div>
+          <div id="modal-image-desc" class="image-modal-desc"></div>
+      </div>
+  </div>
+
+  <script src="./script.js?v=mailto-fix"></script>
+  <script src="./project-cards.js?v=fix-all-1"></script>
+  <script src="./water-ripple.js?v=fix-all-1"></script>
+  <script src="./audio-spectrum.js?v=4"></script>
+  <script src="./audio-control.js?v=2"></script>
+  <script src="./effects-init.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+/assets/*.mp4
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/*.mp3
+  Cache-Control: public, max-age=31536000, immutable
+
+/projects/**/*.mp4
+  Cache-Control: public, max-age=31536000, immutable
+
+/projects/**/*.jpg
+  Cache-Control: public, max-age=31536000, immutable
+
+/projects/**/*.png
+  Cache-Control: public, max-age=31536000, immutable
+
+/public/**/*.mp4
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/gallery/**/*.jpg
+  Cache-Control: public, max-age=31536000, immutable
+
+*.html
+  Cache-Control: public, max-age=600
+
+*.css
+  Cache-Control: public, max-age=86400
+
+*.js
+  Cache-Control: public, max-age=86400
