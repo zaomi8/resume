@@ -4,7 +4,7 @@ import { join, extname } from 'path';
 const srcDir = '.';
 const distDir = 'dist';
 
-const exclude = ['node_modules', '.git', 'dist', '.gitignore', 'README.md', '.env.example', 'scripts'];
+const exclude = ['node_modules', '.git', 'dist', '.gitignore', 'README.md', '.env.example', 'scripts', 'generate-key.py', 'generate-ssh.bat', 'server.cjs', 'static-server.mjs', 'package.json', 'package-lock.json', 'vercel.json', 'wrangler.toml'];
 
 async function copyFiles(src, dest) {
     await mkdir(dest, { recursive: true });
