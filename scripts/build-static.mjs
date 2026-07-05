@@ -1,10 +1,10 @@
-import { mkdir, copyFile, readdir, stat } from 'fs/promises';
+import { mkdir, copyFile, readdir, stat, rm } from 'fs/promises';
 import { join, extname } from 'path';
 
 const srcDir = '.';
 const distDir = 'dist';
 
-const exclude = ['node_modules', '.git', 'dist', '.gitignore', 'README.md', '.env.example', 'scripts', 'generate-key.py', 'generate-ssh.bat', 'server.cjs', 'static-server.mjs', 'package.json', 'package-lock.json', 'vercel.json', 'wrangler.toml'];
+const exclude = ['node_modules', '.git', 'dist', '.wrangler', '.gitignore', 'README.md', '.env.example', 'scripts', 'generate-key.py', 'generate-ssh.bat', 'server.cjs', 'static-server.mjs', 'package.json', 'package-lock.json', 'vercel.json', 'wrangler.toml'];
 
 async function copyFiles(src, dest) {
     await mkdir(dest, { recursive: true });
@@ -25,6 +25,12 @@ async function copyFiles(src, dest) {
 }
 
 async function main() {
+    console.log('Cleaning dist directory...');
+    try {
+        await rm(distDir, { recursive: true, force: true });
+    } catch (err) {
+    }
+    
     console.log('Building static site...');
     await copyFiles(srcDir, distDir);
     console.log('Build complete!');
